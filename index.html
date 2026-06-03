@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastel Pâtisserie 夢幻甜點官網</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Pastel Pâtisserie</div>
+
+  <nav>
+    <a href="#home">首頁</a>
+    <a href="#slider">推薦</a>
+    <a href="#products">甜點</a>
+    <a href="#sets">外帶套餐</a>
+    <a href="#dinein">店內特餐</a>
+    <a href="#store">門市</a>
+    <a href="#order">訂購</a>
+  </nav>
+
+  <button class="cart-top-btn" onclick="toggleCart()">
+    購物車 <span id="cartCount">0</span>
+  </button>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="tag">WORLD CLASS DREAM DESSERT</p>
+    <h1>走進一場<br>粉彩甜點夢境。</h1>
+    <p>
+      婚禮蛋糕、精緻甜點、店內限定套餐與外帶禮盒，
+      讓每一位顧客一進網站就想立刻預約、訂購、收藏。
+    </p>
+
+    <div class="hero-actions">
+      <button onclick="scrollToSection('slider')">看推薦商品</button>
+      <button class="ghost" onclick="scrollToSection('dinein')">預約店內特餐</button>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <strong>36+</strong>
+        <span>夢幻甜點</span>
+      </div>
+      <div>
+        <strong>6</strong>
+        <span>店內限定套餐</span>
+      </div>
+      <div>
+        <strong>4.9</strong>
+        <span>顧客評價</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-showcase">
+    <div class="hero-photo hero-main" onclick="openHeroModal('婚禮玫瑰塔蛋糕')">
+      <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=80" alt="婚禮玫瑰塔蛋糕">
+      <span>婚禮玫瑰塔蛋糕</span>
+    </div>
+
+    <div class="hero-photo hero-small hero-small-1" onclick="openHeroModal('彩虹馬卡龍禮盒')">
+      <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=500&q=80" alt="彩虹馬卡龍">
+      <span>彩虹馬卡龍</span>
+    </div>
+
+    <div class="hero-photo hero-small hero-small-2" onclick="openHeroModal('香草水果塔')">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80" alt="香草水果塔">
+      <span>香草水果塔</span>
+    </div>
+  </div>
+</section>
+
+<section id="slider" class="section">
+  <p class="tag center">Recommended Slider Show</p>
+  <h2>推薦商品 Slider Show</h2>
+
+  <div class="slider">
+    <button class="slider-arrow left" onclick="prevSlide()">‹</button>
+    <div id="slideContainer"></div>
+    <button class="slider-arrow right" onclick="nextSlide()">›</button>
+  </div>
+
+  <div id="dots" class="dots"></div>
+</section>
+
+<section id="products" class="section pastel-bg">
+  <p class="tag center">Dessert Collection</p>
+  <h2>甜點商品總覽</h2>
+
+  <div class="filter-buttons">
+    <button class="active" data-filter="all">全部</button>
+    <button data-filter="cake">蛋糕</button>
+    <button data-filter="macaron">馬卡龍</button>
+    <button data-filter="tart">塔類</button>
+    <button data-filter="drink">飲品</button>
+    <button data-filter="cookie">餅乾</button>
+    <button data-filter="gift">禮盒</button>
+  </div>
+
+  <div id="productGrid" class="products"></div>
+</section>
+
+<section id="sets" class="section">
+  <p class="tag center">Take-out Special Set</p>
+  <h2>外帶專用特製甜點套餐</h2>
+
+  <div class="set-grid">
+    <div class="set-card reveal">
+      <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=80" alt="生日派對外帶套餐">
+      <h3>生日派對外帶套餐</h3>
+      <p>莓果皇冠蛋糕、彩虹馬卡龍、生日插牌、品牌緞帶包裝。</p>
+      <strong>NT$ 1,680</strong>
+      <button onclick="addToCart('生日派對外帶套餐', 1680)">加入購物車</button>
+    </div>
+
+    <div class="set-card reveal">
+      <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=900&q=80" alt="雙人下午茶外帶套餐">
+      <h3>雙人下午茶外帶套餐</h3>
+      <p>水果塔、杯子蛋糕、香草奶昔與手寫祝福小卡。</p>
+      <strong>NT$ 980</strong>
+      <button onclick="addToCart('雙人下午茶外帶套餐', 980)">加入購物車</button>
+    </div>
+
+    <div class="set-card reveal">
+      <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80" alt="高級送禮外帶套餐">
+      <h3>高級送禮外帶套餐</h3>
+      <p>馬卡龍禮盒、手工餅乾、典藏紙盒與客製卡片。</p>
+      <strong>NT$ 1,280</strong>
+      <button onclick="addToCart('高級送禮外帶套餐', 1280)">加入購物車</button>
+    </div>
+  </div>
+</section>
+
+<section id="dinein" class="section pastel-bg">
+  <p class="tag center">Luxury Dine-in Only</p>
+  <h2>精緻店內限定特餐區</h2>
+  <p class="section-desc">
+    所有店內特餐皆為內用限定，不提供外帶，也不會加入購物車。
+    中午與晚上各有 A / B / C 三種套餐，A 最平價，C 最精緻。
+  </p>
+
+  <div class="dine-tabs">
+    <button class="active" onclick="switchDineTime('lunch')">中午時段</button>
+    <button onclick="switchDineTime('dinner')">晚上時段</button>
+  </div>
+
+  <div id="dineMenuGrid" class="dine-menu-grid"></div>
+</section>
+
+<section id="store" class="section">
+  <p class="tag center">Store & Dine-in Area</p>
+  <h2>門市地址與內用區介紹</h2>
+
+  <div class="store-grid">
+    <div class="store-card reveal">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" alt="台北信義夢幻旗艦店">
+      <h3>台北信義夢幻旗艦店</h3>
+      <p>地址：台北市信義區甜夢路 88 號 1F</p>
+      <p>大片落地窗、粉彩沙發、花園風拍照牆，適合約會與生日慶祝。</p>
+    </div>
+
+    <div class="store-card reveal">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80" alt="台中勤美午後店">
+      <h3>台中勤美午後店</h3>
+      <p>地址：台中市西區奶油大道 25 號</p>
+      <p>木質奶油色內裝、多人長桌、甜點展示櫃，適合朋友聚會。</p>
+    </div>
+
+    <div class="store-card reveal">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="高雄駁二海光店">
+      <h3>高雄駁二海光店</h3>
+      <p>地址：高雄市鹽埕區星光街 6 號</p>
+      <p>海港景觀、夜間燈光、半開放式座位，適合晚餐甜點套餐。</p>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="section pastel-bg">
+  <p class="tag center">Order & Member</p>
+  <h2>會員登入與線上訂購</h2>
+
+  <div class="order-layout">
+    <form id="orderForm" class="reveal">
+      <h3>送出訂單</h3>
+      <input type="text" placeholder="姓名" required />
+      <input type="tel" placeholder="電話" required />
+      <input type="email" placeholder="Email" required />
+      <textarea placeholder="備註：送達時間、生日卡片文字、過敏原提醒"></textarea>
+      <button type="submit">確認送出訂單</button>
+    </form>
+
+    <div class="login-box reveal">
+      <h3 id="memberTitle">會員登入</h3>
+      <input id="loginEmail" type="email" placeholder="Email" />
+      <input id="loginPassword" type="password" placeholder="密碼" />
+      <button onclick="login()">登入</button>
+      <button class="ghost" onclick="register()">快速註冊</button>
+      <p id="memberStatus">尚未登入</p>
+    </div>
+  </div>
+</section>
+
+<div id="menuOverlay" class="menu-overlay">
+  <button class="menu-close" onclick="closeMenuBook()">×</button>
+  <button class="menu-nav prev" onclick="prevMenuPage()">‹</button>
+  <div id="menuBook" class="menu-book"></div>
+  <button class="menu-nav next" onclick="nextMenuPage()">›</button>
+</div>
+
+<div id="cartPanel" class="cart-panel">
+  <button class="close" onclick="toggleCart()">×</button>
+  <h3>我的購物車</h3>
+  <div id="cartItems"></div>
+  <div class="cart-total">總計：NT$ <span id="cartTotal">0</span></div>
+  <button onclick="checkout()">前往結帳</button>
+</div>
+
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeProductModal()">×</button>
+    <img id="modalImg" alt="商品圖片" />
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <ul id="modalInfo"></ul>
+    <strong id="modalPrice"></strong>
+    <button id="modalAddBtn">加入購物車</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  © 2026 Pastel Pâtisserie｜Dreamy Dessert Official Website
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
